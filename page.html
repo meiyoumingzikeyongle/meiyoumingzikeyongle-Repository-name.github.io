@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>目录</title>
+    <link rel="stylesheet" href="./source/css/page.css">
+    <script src="./source/js/page.js" defer></script>
+    <script src="./source/js/article-loader.js" defer></script>
+</head>
+
+<body>
+    <!-- 博客顶部 -->
+    <header class="top">
+        <div class="blogtitle"> </div>
+    </header>
+
+    <!-- 主界面(目录栏 + 文章内容栏 + 标签栏) -->
+    <div class="main">
+        <!-- 目录栏(JS控制内容显示) -->
+        <div class="directory">
+            <div class="directorybackground">
+                <div class="mask"></div>
+                <img src="./source/picture/blogsource/3.svg" alt="" class="directorybackgroundimgtop" loading="lazy">
+                <img src="./source/picture/blogsource/3.svg" alt="" class="directorybackgroundimgbottom" loading="lazy">
+                <div class="directorycontent"></div>
+            </div>
+        </div>
+        <!-- 文章内容栏(JS控制显示) -->
+        <div class="mainboard">
+            <div class="page"></div>
+        </div>
+
+        <!-- 标签栏-->
+        <div class="digest"></div>
+    </div>
+</body>
+</html>

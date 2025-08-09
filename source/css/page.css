@@ -1,0 +1,223 @@
+/* ===== 基础样式 ===== */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Times New Roman', serif;
+    display: flex;
+    flex-direction: column;
+    background: 
+        linear-gradient(rgba(57, 58, 52, 0.594), rgba(28, 30, 24, 0.902)),
+        url('../picture/background/5.jpg') center/cover no-repeat fixed;
+}
+
+/* ===== 顶部栏 ===== */
+.top {
+    height: 50px;
+    background: #333;
+    color: #fffbc6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    font: bold 22px "SimSun", serif;
+    border-bottom: 2.5px solid black;
+    flex-shrink: 0;
+}
+
+.button1 {
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* ===== 主内容区 ===== */
+.main {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+    gap: 40px;
+}
+
+/* ===== 目录区域 ===== */
+.directory {
+    width: 280px;
+    flex-shrink: 0;
+    position: relative;
+    overflow-y: auto;
+    scrollbar-width: none;
+    box-shadow: 
+        0 1px 25px rgba(0, 0, 0, 0.082),
+        0 4px 30px rgba(15, 17, 16, 0.242);
+}
+
+.directory::-webkit-scrollbar {
+    display: none;
+}
+
+.directorybackground {
+    position:relative;;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+
+.directorycontent {
+  position: absolute;
+  width: 90%;
+  top: 20px;        /* 距离顶部20px */
+  bottom: 30px;     /* 距离底部30px */
+  left: 50%;        /* 水平居中关键 */
+  transform: translateX(-50%); /* 水平居中关键 */
+  padding: 0;
+  z-index: 3;
+  /* background-color: #333333; */
+  box-sizing: border-box; /* 确保padding不影响尺寸 */
+  overflow: auto;
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
+}
+
+.directorycontent::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+.directorybackgroundimgtop,
+.directorybackgroundimgbottom {
+    width: 100%;
+    height: auto;
+    position: absolute;
+    left: 0;
+    opacity: 1;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.directorybackgroundimgtop {
+    top: 0;
+    transform: rotate(180deg);
+}
+
+.directorybackgroundimgbottom {
+    bottom: 0;
+}
+
+.mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: hsla(40, 65%, 77%, 0.631);
+    filter: brightness(0.95) contrast(0.9) sepia(30%) blur(0.3px);
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><pattern id="grid" width="2" height="2" patternUnits="userSpaceOnUse"><path d="M 2 0 L 0 0 0 2" fill="none" stroke="black" stroke-width="0.5"/></pattern><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    mask-size: 40px 40px;
+    isolation: isolate;
+    z-index: 1;
+}
+
+.directory-content {
+    position: relative;
+    z-index: 1;
+    padding: 10px;
+    height: 100%;
+}
+
+/* ===== 主面板 ===== */
+.mainboard {
+    flex: 1;
+    padding: 30px 10px 60px;
+    overflow-y: auto;
+    background-color: rgba(243, 189, 118, 0.394);
+    position: relative;
+    scrollbar-width: none;
+}
+
+.mainboard::-webkit-scrollbar {
+    display: none;
+}
+
+.page {
+    width: 78%;
+    min-height: 120vh;
+    background-color: #e8d8b0;
+    margin: 0cqb auto;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 1px 2px rgba(0,0,0,0.1),
+        0 25px 50px -15px rgba(0,0,0,0.3),
+        inset 0 -1px 3px rgba(0,0,0,0.05);
+    transform: translateY(-10px);
+    padding: 50px;
+}
+
+.page-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px),
+        linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+        radial-gradient(circle at 10% 20%, rgba(0,0,0,0.03) 0.5px, transparent 1px),
+        radial-gradient(circle at 90% 30%, rgba(0,0,0,0.02) 1px, transparent 1.5px),
+        radial-gradient(circle at 70% 60%, rgba(0,0,0,0.04) 1px, transparent 2px),
+        radial-gradient(circle at 30% 80%, rgba(0,0,0,0.01) 0.5px, transparent 1px);
+    background-size: 
+        15px 15px,
+        15px 15px,
+        50px 50px,
+        80px 80px,
+        120px 120px,
+        200px 200px;
+}
+
+.page::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(to right, transparent 96%, rgba(0,0,0,0.05) 98%, transparent 100%),
+        linear-gradient(to bottom, transparent 96%, rgba(0,0,0,0.05) 98%, transparent 100%);
+    pointer-events: none;
+}
+
+/* ===== 摘要区域 ===== */
+.digest {
+    width: 200px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.1);
+    overflow-y: auto;
+    scrollbar-width: none;
+    box-shadow: -5px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.digest::-webkit-scrollbar {
+    display: none;
+}

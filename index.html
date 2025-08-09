@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 网页标题 -->
+    <title>Yang's</title>
+
+    <!-- 引入 -->
+    <meta name="description" content="AKIYA的个人博客">
+    <link rel="preload" href="./source/css/index.css" as="style">
+    <link rel="preload" href="./source/js/index.js" as="script">
+    <link rel="stylesheet" href="./source/css/index.css">
+    <script src="./source/js/index-navigator.js" defer></script>
+</head>
+
+<body>
+    <!-- 博客顶部 -->
+    <header class="header">
+        <div class="header__title">按内容领域划分</div>
+        <div class="header__setting">
+            <button class="header__button" id="showOverlayBtn" aria-label="打开导航菜单"></button>
+        </div>
+    </header>
+
+    <!-- 遮罩层，按钮唤起，可添加内容 -->
+    <div class="overlay" id="overlay">
+        <div class="overlay__content">
+            <button class="overlay__close-btn" id="closeOverlayBtn" aria-label="关闭导航菜单">&times;</button>
+            <nav class="overlay__nav">
+                <!-- 可以添加多列 -->
+                <ul class="overlay__main-list">
+                    <li>
+                        吾不识青天高，黄地厚。<br>唯见月寒日暖，来煎人寿。
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- 主题切换按钮顶部触发区域 (5px高度) -->
+    <div id="top-hover-trigger"></div>
+
+        <!-- 主题切换按钮和引导效果蒙版 -->
+    <div class="theme-toggle-container" id="themeToggleContainer">
+        <button id="themeToggle" class="theme-toggle">
+            <img src="./source/picture/blogsource/4.svg" alt="白天模式" class="theme-icon light-icon">
+            <img src="./source/picture/blogsource/5.svg" alt="黑夜模式" class="theme-icon dark-icon">
+        </button>
+    </div>
+    
+    <div class="theme-overlay"></div>
+
+
+
+    <!-- 主界面（介绍 + 主题内容索引） -->
+    <main class="main">
+        <!-- 个人介绍容器 -->
+        <section class="profile">
+            <!-- 头像 -->
+            <div class="profile__avatar">
+                <div class="profile__avatar-container">
+                    <!-- 头像与头像框，框需要自调大小 -->
+                    <img src="./source/picture/avatar_frame/2.png" alt="头像框" class="profile__avatar-frame" loading="lazy">
+                    <img src="./source/picture/avatar/1.jpeg" alt="AKIYA的头像" class="profile__avatar-img" loading="lazy">
+                </div>
+            </div>
+            <!-- 个人介绍 -->
+            <div class="profile__info">
+                <!-- 可自调样式 -->
+                <h1 class="profile__username">Yang</h1>
+                <p class="profile__signature">风也萧萧，雨也萧萧，瘦尽灯花又一宵。</p>
+            </div>
+        </section>
+
+        <!-- 主要文章区域（文章按照领域划分） -->
+        <section class="content">
+            <div class="content__wrapper">
+                <!-- 手动划分区域，可自由增加（<=5)效果最好，需要多个则设置横向可以滚动 -->
+                <div class="content__panel"><!--每个区域的边角装饰-->
+                    <div class="content__background">
+                        <div class="content__corner content__corner--top-left"></div>
+                        <div class="content__corner content__corner--top-right"></div>
+                        <div class="content__corner content__corner--bottom-left"></div>
+                        <div class="content__corner content__corner--bottom-right"></div>
+                    </div>
+
+                    <div class="content__list"><!--内容竖向超出界面可滚动-->
+                        <div class="content__list-title"> 计算机 </div>
+                        <div class="content__list-items">
+                            <ul>
+                                <li><a href="">从日常生活看见计算机的产生</a></li>
+                                <li><a href="./articles/indexarticles/计算机历史.html">计算机历史</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- 第二个区域 -->
+                <div class="content__panel">
+                    <div class="content__background">
+                        <div class="content__corner content__corner--top-left"></div>
+                        <div class="content__corner content__corner--top-right"></div>
+                        <div class="content__corner content__corner--bottom-left"></div>
+                        <div class="content__corner content__corner--bottom-right"></div>
+                    </div>
+                    <div class="content__list">
+                        <div class="content__list-title">日常杂记</div>
+                        <div class="content__list-items">
+                            <ul>
+                                <li><a href="#">输入内容</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+
+                <!-- 第三个区域 -->
+                <div class="content__panel">
+                    <div class="content__background">
+                        <div class="content__corner content__corner--top-left"></div>
+                        <div class="content__corner content__corner--top-right"></div>
+                        <div class="content__corner content__corner--bottom-left"></div>
+                        <div class="content__corner content__corner--bottom-right"></div>
+                    </div>
+                    <div class="content__list">
+                        <div class="content__list-title">灵感碎片</div>
+                        <div class="content__list-items">
+                            <ul>
+                                <li><a href="#">输入内容</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <script src="./source/js/index.js" defer></script>
+</body>
+</html>
